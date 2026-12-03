@@ -1,4 +1,17 @@
+def commandmenu():
+    print("COMMAND MENU")
+    print("list - Display all contacts")
+    print("view - View a contact")
+    print("add - Add a contact")
+    print("del - Delete a contact")
+    print("exit - Exit program")
+    print()
 
+def showlist(contact_list):
+    print()
+    for i, contact in enumerate(contact_list, start=1):
+        print(f"{i}. {contact[0]}")
+    print()
 
 def main():
     contact_list = [["Contact One", "Contact1@email.ca", "709-123-4567"],
