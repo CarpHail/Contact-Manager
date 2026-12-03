@@ -13,6 +13,39 @@ def showlist(contact_list):
         print(f"{i}. {contact[0]}")
     print()
 
+
+def view(contact_list):
+    while True:
+        number = int(input("Number: "))
+        if number < 1 or number > len(contact_list):
+            print("Invalid contact number.")
+            print()
+        else:
+            print(F"Name: {contact_list[number - 1][0]}")
+            print(F"Email: {contact_list[number - 1][1]}")
+            print(F"Phone: {contact_list[number - 1][2]}")
+            print()
+            break
+
+def add(contact_list):
+    new_name = input("Name: ")
+    new_email = input("Email: ")
+    new_phone = input("Phone: ")
+    new_contact = [new_name, new_email, new_phone]
+    contact_list.append(new_contact)
+    print(f"{new_name} was added.")
+
+def delete(contact_list):
+    while True:
+        number = int(input("Number: "))
+        if number < 1 or number > len(contact_list):
+            print("Invalid contact number.")
+            print()
+        else:
+            removed_contact = contact_list.pop(number-1)
+            print(f"{removed_contact[0]} was deleted.")
+            break
+
 def main():
     contact_list = [["Contact One", "Contact1@email.ca", "709-123-4567"],
                 ["Contact Two", "Contact2@email.ca", "709-234-5678"]]
